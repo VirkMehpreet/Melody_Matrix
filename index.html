@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Melody Matrix</title>
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <link rel="stylesheet" href="style.css">
+  <!-- title-->
+  <h1>Melody Matrix</h1>
+  
+  <img src="https://media.istockphoto.com/id/912173744/photo/black-and-white-piano-keys.jpg?s=612x612&w=0&k=20&c=XRPN9lGw356m-sQk41jUAM7kLlfKQIAdDQt8xD1BYoo=" alt="Piano Keys">
+  
+  <!-- Scale Changer -->
+    <div id="scaleChanger" style="margin: 1rem 0; display: flex; align-items: center; gap: 1rem;">
+      <button id="scaleDown" class="key small" aria-label="Lower Scale">−</button>
+      <span id="currentScale" style="font-size: 20px; font-weight: bold;">Scale: G#</span>
+      <button id="scaleUp" class="key small" aria-label="Raise Scale">+</button>
+
+    </div>
+
+  
+    <!-- Display area -->
+    <div id="display" aria-label="Output"></div>
+  
+  
+  
+  <!-- Surs‑per‑Beat Selector -->
+  <div id="sursPerBeatContainer" style="margin: 1rem 0; display: flex; align-items: center; gap: 0.5rem;">
+      <label for="sursSelect" style="font-weight: bold;">Surs per Beat:</label>
+      <select id="sursSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem;">
+      <option value="" disabled selected hidden>Select</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+    </select>
+
+
+
+    <label for="taalSelect" style="font-weight: bold;">Taal:</label>
+    <select id="taalSelect" style="padding: 0.25rem 0.5rem; font-size: 1rem;"> 
+      <option value="1">Dadra (6)</option>
+      <option value="2">Rupak (7)</</option>
+      <option value="3">Kehrva (8)</</option>
+      <option value="4">Maat Taal (9)</</option>
+      <option value="5">Jhaptaal (10)</</option>
+      <option value="6">Chartaal ki Swari (11)</</option>
+      <option value="7">Ektaal (12)</</option>
+      <option value="8">Jai Taal (13)</</option>
+      <option value="9">Deepchandi (14)</</option>
+      <option value="10">Panj Taal ki Swari (15)</</option>
+      <option value="11">Teentaal (16)</</option>
+    </select>
+
+    <!-- Tempo? -->
+    <label for="tempoSlider">Tempo: <span id="tempoValue">120</span> BPM</label><br>
+    <input type="range" id="tempoSlider" min="25" max="300" value="120" step="1">
+
+    
+  </div>
+    
+  <!-- Keyboard -->
+  <div class="keyboard">
+    <button id="up" class="key arrow" aria-label="Upper Dot Toggle">&uarr;</button>
+    
+    
+    
+    <button class="key note">S</button>
+    <button class="key note">r</button>
+    <button class="key note">R</button>
+    <button class="key note">g</button>
+    <button class="key note">G</button>
+    <button class="key note">M</button>
+    <button class="key note">m</button>
+    <button class="key note">P</button>
+    <button class="key note">d</button>
+    <button class="key note">D</button>
+    <button class="key note">n</button>
+    <button class="key note">N</button>
+    <button class="key note">-</button>
+    <button id="down" class="key arrow" aria-label="Lower Dot Toggle">&darr;</button>
+    <button id="backspace" class="key" aria-label="Backspace">&#x232b;</button>
+  </div>
+  
+  <div class=play>
+      <button onclick="playSound()" class=playButton>Play ----></button>
+  </div>
+
+
+  
+<!-- Printing and exporting notes!!!!! -->
+  <div style="margin-top: 1rem;">
+    <label for="exportOption"><strong>Export Notes:</strong></label>
+    <select id="exportOption">
+      <option value="print">🖨️ Print</option>
+      <option value="excel">📥 Excel (.xlsx)</option>
+    </select>
+    <button onclick="handleExport()">Export</button>
+  </div>
+
+  <!-- Hidden print area -->
+  <div id="exportPrintArea" style="display:none;"></div>
+
+
+
+  
+  
+  <!-- Dropdown for Raags -->
+  <div class="dropdown">
+    <button onclick="toggleDropdown()" class="dropbtn">Select A Raag</button>
+    <div id="myDropdown" class="dropdown-content">
+      <input type="text" placeholder="Search.." id="myInput" onkeyup="filterFunction()">
+      <a>Shree Raag</a>
+      <a>Raag Maajh</a>
+      <a>Raag Gauri</a>
+      <a>Raag Asa</a>
+      <a>Raag Gujri</a>
+      <a>Raag Dev Gandhari</a>
+      <a>Raag Bihagra</a>
+      <a>Raag Vadhans</a>
+      <a>Raag Sorath</a>
+      <a>Raag Dhanasri</a>
+      <a>Raag Jaitsri</a>
+      <a>Raag Todi</a>
+      <a>Raag Bairari</a>
+      <a>Raag Tilang</a>
+      <a>Raag Suhi</a>
+      <a>Raag Bilaval</a>
+      <a>Raag Gond</a>
+      <a>Raag Ramkali</a>
+      <a>Raag Nat Narayan</a>
+      <a>Raag Mali Gaura</a>
+      <a>Shree Maru</a>
+      <a>Raag Tukhari</a>
+      <a>Raag Kedara</a>
+      <a>Raag Bhairo</a>
+      <a>Raag Basant</a>
+      <a>Raag Sarang</a>
+      <a>Raag Malhar</a>
+      <a>Raag Kanra</a>
+      <a>Raag Kalyan</a>
+      <a>Raag Prabhati</a>
+      <a>Raag Jaijavanti</a>
+    </div>
+  </div>
+
+  <!-- Paragraph display area -->
+  <div id="raagContent" aria-live="polite"></div>
+
+
+
+    
+
+<script src="script.js"></script>
+</body>
+</html>

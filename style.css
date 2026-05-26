@@ -1,0 +1,392 @@
+:root {
+  --key-size: 40px;
+}
+
+body {
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 2rem;
+}
+
+/* Display area */
+#display {
+  width: 600px;
+  min-height: 150px;
+  background: #eee;
+  border: 3px solid #000;
+  margin-bottom: 1rem;
+  font-size: 25px;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-x: auto;
+  word-wrap: break-word;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.keyboard {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.key {
+  width: var(--key-size);
+  height: var(--key-size);
+  border: 3px solid #000;
+  border-radius: 6px;
+  background: #fff;
+  position: relative;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+
+.key:hover, .key:focus {
+  background-color: lightGray;
+}
+.key.arrow {
+  font-size: 1.5rem;
+}
+
+/* Dot styling for keys */
+.key.dot-upper::before,
+.key.dot-lower::after {
+  content: "";
+  position: absolute;
+  width: 4px; /* smaller dot */
+  height: 4px;
+  border-radius: 50%;
+  background: #000;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.key.dot-upper::before {
+  top: 2px;
+}
+
+.key.dot-lower::after {
+  bottom: 2px;
+}
+
+/* Character spans inside the display */
+.char {
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  vertical-align: baseline;
+  margin-bottom: 8px;
+}
+
+/* add small spacing between individual notes */
+.char:not(:last-child) {
+  margin-right: 2px;      /* small gap between notes */
+}
+
+/* keep grouped notes closer together */
+.grouped-notes .char:not(:last-child) {
+  margin-right: 1px;      /* smaller gap within groups */
+}
+
+.char.dot-upper::before,
+.char.dot-lower::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #000;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.char.dot-upper::before {
+  top: -1px; /* place directly above the letter */
+}
+
+.char.dot-lower::after {
+  bottom: -1px; /* place directly below the letter */
+}
+
+img {
+  height: 150px;
+  width: 300px;
+}
+
+.dropbtn {
+  background-color: #04AA6D;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  border-radius:10px;
+  margin-top: 20px;
+}
+
+.dropbtn:hover, .dropbtn:focus {
+  background-color: #3e8e41;
+}
+
+#myInput {
+  box-sizing: border-box;
+  background-image: url('searchicon.png');
+  background-position: 14px 12px;
+  background-repeat: no-repeat;
+  font-size: 16px;
+  padding: 14px 20px 12px 45px;
+  border: none;
+  border-bottom: 1px solid #ddd;
+}
+
+#myInput:focus {outline: 3px solid #ddd;}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f6f6f6;
+  min-width: 230px;
+  overflow: auto;
+  border: 1px solid #ddd;
+  z-index: 1;
+  max-height: 300px;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  cursor: pointer; /* make it clear they are interactive */
+}
+
+.dropdown a:hover {background-color: #ddd;}
+
+.show {display: block;}
+
+/* Raag paragraph area */
+#raagContent {
+  width: 600px;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #fafafa;
+  border: 2px solid #ccc;
+  font-size: 1rem;
+  line-height: 1.4;
+  box-sizing: border-box;
+  min-height: 80px;
+}
+
+.centered-title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+#scaleChanger {
+  background-color: lightBlue;
+  padding: 10px;
+  border-radius: 20px;
+  border: 2px solid;
+}
+
+.key.small {
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  padding: 0;
+}
+
+#currentScale {
+  font-size: 5px;
+}
+
+.beat-separator {
+  font-weight: bold;
+  margin: 0 6px;
+}
+
+/* ---- Surs–per–Beat visual wrapper ---- */
+.grouped-notes {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  letter-spacing: -1px;
+  margin: 12px 0.3em 8px 0.3em;
+  vertical-align: baseline;
+}
+
+
+/* draw the arc */
+.grouped-notes::before{
+  content:"";
+  position:absolute;
+  left:0;                        /* span the whole group  */
+  right:0;
+  top:-14px;                     /* lift it above the text */
+  height:18px;                   /* controls the “height” of the curve */
+  border-top:3px solid #000;     /* line thickness / colour      */
+  border-radius:9999px 9999px 0 0;/* makes the top a smooth arc   */
+  pointer-events:none;           /* keep clicks on the notes      */
+}
+
+
+.playButton {
+  padding: 10px;
+  background-color: lightBlue;
+  border-radius:10px;
+  border: 0px;
+  font-size:20px;
+  margin-top:10px;
+  margin-bottom:0px;
+}
+
+div.play {
+  position: relative;
+  right: -250px;
+}
+
+.playButton:hover {
+  background-color:#0092cc;
+  color:white;
+}
+
+.unavailable {
+  opacity: 0.3 !important;
+  pointer-events: none !important;
+  cursor: not-allowed !important;
+}
+
+/* Printing and exporting style */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #exportPrintArea, #exportPrintArea * {
+    visibility: visible !important;
+  }
+
+  #exportPrintArea {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  #exportPrintArea table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  #exportPrintArea th, #exportPrintArea td {
+    font-size: 14px;
+    padding: 6px;
+    border: 1px solid black;
+    word-break: break-word;
+  }
+}
+
+.beat-line {
+  display: flex;
+  position: relative;
+  gap: 0.5px;
+  margin-bottom: 8px;
+  min-height: 2.2em;
+  align-items: center;
+}
+
+.vibhag-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #333;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.beat-line .char,
+.beat-line .grouped-notes {
+  position: relative;
+  z-index: 1;
+  min-width: 32px;
+  width: 32px;
+  text-align: center;
+}
+
+/* Ensure grouped notes take up same space as single note */
+.grouped-notes {
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  overflow: visible;
+  display: inline-flex !important;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  position: relative;
+  margin: 12px 0.05em 8px 0.05em;
+  vertical-align: baseline;
+  white-space: nowrap;
+  letter-spacing: -4px;
+}
+
+.grouped-notes .char {
+  min-width: auto;
+  margin-right: -1px;
+  flex-shrink: 1;
+  position: relative;
+  display: inline-block;
+  font-size: 0.45em;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+/* Specific font sizes for different surs per beat */
+.grouped-notes[data-surs="2"] .char {
+  font-size: 0.6em;
+}
+
+.grouped-notes[data-surs="3"] .char {
+  font-size: 0.5em;
+}
+
+.grouped-notes[data-surs="4"] .char {
+  font-size: 0.4em;
+}
+
+.grouped-notes .char:last-child {
+  margin-right: 0;
+}
+
+/* Restore the curve/arc for grouped notes */
+.grouped-notes::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -12px;
+  height: 15px;
+  border-top: 2px solid #000;
+  border-radius: 9999px 9999px 0 0;
+  pointer-events: none;
+}
