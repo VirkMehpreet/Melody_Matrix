@@ -19,7 +19,7 @@ A web-based musical notation editor for Indian classical music. Melody Matrix le
 No installation required. Just open `index.html` in any modern web browser.
 
 ```
-git clone https://github.com/VirkMehpreet/melody-matrix.git
+git clone https://github.com/VirkMehpreet/Melody_Matrix.git
 cd melody-matrix
 open index.html
 ```
